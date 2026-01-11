@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Microsoft Sign in</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    /* Reset */
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", SegoeUI, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(120deg, #eef2f7, #f7f9fc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page {
+      text-align: center;
+    }
+
+    .card {
+      background: #fff;
+      width: 440px;
+      padding: 44px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      text-align: left;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .logo-box {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .logo-box span:nth-child(1) { background: #f25022; }
+    .logo-box span:nth-child(2) { background: #7fba00; }
+    .logo-box span:nth-child(3) { background: #00a4ef; }
+    .logo-box span:nth-child(4) { background: #ffb900; }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0 0 20px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px 0;
+      border: none;
+      border-bottom: 1px solid #666;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-bottom: 2px solid #0067b8;
+    }
+
+    .links {
+      font-size: 13px;
+      margin-bottom: 30px;
+    }
+
+    .links a {
+      color: #0067b8;
+      text-decoration: none;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    button {
+      background: #0067b8;
+      color: #fff;
+      border: none;
+      padding: 6px 22px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #005da6;
+    }
+
+    .signin-options {
+      margin-top: 15px;
+      background: #fff;
+      padding: 12px;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.15);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .error {
+      color: #c00;
+      font-size: 13px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        width: 100%;
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+  <div class="card">
+    <div class="logo">
+      <div class="logo-box">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <strong>Microsoft</strong>
+    </div>
+
+    <h1>Sign in</h1>
+
+    <div class="input-group">
+      <input type="text" id="email" placeholder="Email, phone, or Skype">
+      <div class="error" id="error">Please enter your email, phone, or Skype.</div>
+    </div>
+
+    <div class="links">
+      <p>No account? <a href="#">Create one!</a></p>
+      <p><a href="#">Can’t access your account?</a></p>
+    </div>
+
+    <div class="actions">
+      <button onclick="handleNext()">Next</button>
+    </div>
+  </div>
+
+  <div class="signin-options">
+    🔑 <span>Sign-in options</span>
+  </div>
+</div>
+
+<script>
+  function handleNext() {
+    const email = document.getElementById("email").value.trim();
+    const error = document.getElementById("error");
+
+    if (email === "") {
+      error.style.display = "block";
+    } else {
+      error.style.display = "none";
+      alert("Demo only — no real sign-in.");
+    }
+  }
+</script>
+
+</body>
+</html>
